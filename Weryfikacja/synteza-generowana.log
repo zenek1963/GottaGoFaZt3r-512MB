@@ -1,0 +1,1705 @@
+
+-- Running command `read_verilog -I RTL RTL/autoconfig.v RTL/sdram.v RTL/top.v; synth -top GottaGoFaZt3r; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: RTL/autoconfig.v
+Parsing Verilog input from `RTL/autoconfig.v' to AST representation.
+Generating RTLIL representation for module `\Autoconfig'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: RTL/sdram.v
+Parsing Verilog input from `RTL/sdram.v' to AST representation.
+Generating RTLIL representation for module `\SDRAM'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: RTL/top.v
+Parsing Verilog input from `RTL/top.v' to AST representation.
+Warning: Yosys has only limited support for tri-state logic at the moment. (RTL/top.v:216)
+Warning: Yosys has only limited support for tri-state logic at the moment. (RTL/top.v:234)
+Warning: Yosys has only limited support for tri-state logic at the moment. (RTL/top.v:235)
+Generating RTLIL representation for module `\GottaGoFaZt3r'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \GottaGoFaZt3r
+Used module:     \SDRAM
+Used module:     \Autoconfig
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \GottaGoFaZt3r
+Used module:     \SDRAM
+Used module:     \Autoconfig
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$RTL/top.v:218$81 in module GottaGoFaZt3r.
+Marked 7 switch rules as full_case in process $proc$RTL/top.v:122$58 in module GottaGoFaZt3r.
+Marked 3 switch rules as full_case in process $proc$RTL/top.v:91$45 in module GottaGoFaZt3r.
+Marked 1 switch rules as full_case in process $proc$RTL/top.v:57$41 in module GottaGoFaZt3r.
+Marked 11 switch rules as full_case in process $proc$RTL/sdram.v:116$23 in module SDRAM.
+Marked 1 switch rules as full_case in process $proc$RTL/sdram.v:83$19 in module SDRAM.
+Marked 1 switch rules as full_case in process $proc$RTL/sdram.v:73$15 in module SDRAM.
+Marked 5 switch rules as full_case in process $proc$RTL/autoconfig.v:50$6 in module Autoconfig.
+Marked 1 switch rules as full_case in process $proc$RTL/autoconfig.v:41$1 in module Autoconfig.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 11 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \FCS_n in `\GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+Found async reset \BERR_n in `\GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+Found async reset \RST_n in `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+Found async reset \RST_n in `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+Found async reset \RST_n in `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+Found async reset \RESET_n in `\SDRAM.$proc$RTL/sdram.v:116$23'.
+Found async reset \RESET_n in `\SDRAM.$proc$RTL/sdram.v:83$19'.
+Found async reset \refreshreset in `\SDRAM.$proc$RTL/sdram.v:73$15'.
+Found async reset \RESET_n in `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+Found async reset \RESET_n in `\Autoconfig.$proc$RTL/autoconfig.v:41$1'.
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~26 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+     1/1: $0\BUFOE_n[0:0]
+Creating decoders for process `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+     1/4: $0\ram_cycle[0:0]
+     2/4: $0\dtack[0:0]
+     3/4: $0\z3_state[1:0]
+     4/4: $0\autoconfig_cycle[0:0]
+Creating decoders for process `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+     1/4: $0\autoconfig_addr_match[0:0]
+     2/4: $0\ram_addr_match[0:0]
+     3/4: $0\ADDR[20:0]
+     4/4: $0\BUFDIR[0:0]
+Creating decoders for process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+     1/5: $0\FCS_n_sync[1:0]
+     2/5: $0\DS3_n_sync[1:0]
+     3/5: $0\DS2_n_sync[1:0]
+     4/5: $0\DS1_n_sync[1:0]
+     5/5: $0\DS0_n_sync[1:0]
+Creating decoders for process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+     1/18: $0\RAS_n[0:0]
+     2/18: $0\MADDR[12:0] [10]
+     3/18: $0\MADDR[12:0] [9:0]
+     4/18: $0\init_done[0:0]
+     5/18: $0\refresh_rank[1:0]
+     6/18: $0\init_refreshed[0:0]
+     7/18: $0\powerup_ticks[13:0]
+     8/18: $0\ram_state[3:0]
+     9/18: $0\refreshing[0:0]
+    10/18: $0\DQM_n[3:0]
+    11/18: $0\CKE[0:0]
+    12/18: $0\timer_tRFC[1:0]
+    13/18: $0\CS_n[3:0]
+    14/18: $0\WE_n[0:0]
+    15/18: $0\MADDR[12:0] [12:11]
+    16/18: $0\CAS_n[0:0]
+    17/18: $0\BA[1:0]
+    18/18: $0\dtack[0:0]
+Creating decoders for process `\SDRAM.$proc$RTL/sdram.v:83$19'.
+     1/1: $0\refresh_request[1:0]
+Creating decoders for process `\SDRAM.$proc$RTL/sdram.v:73$15'.
+     1/1: $0\refresh_timer[3:0]
+Creating decoders for process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+     1/5: $0\dtack[0:0]
+     2/5: $0\DOUT[3:0]
+     3/5: $0\shutup[0:0]
+     4/5: $0\configured[0:0]
+     5/5: $0\ram_base_addr[2:0]
+Creating decoders for process `\Autoconfig.$proc$RTL/autoconfig.v:41$1'.
+     1/1: $0\CFGOUT_n[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\GottaGoFaZt3r.\BUFOE_n' using process `\GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+  created $adff cell `$procdff$450' with positive edge clock and positive level reset.
+Creating register for signal `\GottaGoFaZt3r.\autoconfig_cycle' using process `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+  created $adff cell `$procdff$451' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\z3_state' using process `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+  created $adff cell `$procdff$452' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\dtack' using process `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+  created $adff cell `$procdff$453' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\ram_cycle' using process `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+  created $adff cell `$procdff$454' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\ADDR' using process `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+  created $adff cell `$procdff$455' with negative edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\BUFDIR' using process `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+  created $dff cell `$procdff$458' with negative edge clock.
+Creating register for signal `\GottaGoFaZt3r.\autoconfig_addr_match' using process `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+  created $adff cell `$procdff$459' with negative edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\ram_addr_match' using process `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+  created $adff cell `$procdff$460' with negative edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\DS0_n_sync' using process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+  created $adff cell `$procdff$461' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\DS1_n_sync' using process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+  created $adff cell `$procdff$462' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\DS2_n_sync' using process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+  created $adff cell `$procdff$463' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\DS3_n_sync' using process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+  created $adff cell `$procdff$464' with positive edge clock and negative level reset.
+Creating register for signal `\GottaGoFaZt3r.\FCS_n_sync' using process `\GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+  created $adff cell `$procdff$465' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\dtack' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$466' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\BA' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$467' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\MADDR' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $dff cell `$procdff$470' with positive edge clock.
+Creating register for signal `\SDRAM.\CAS_n' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$471' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\RAS_n' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$472' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\CS_n' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$473' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\WE_n' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$474' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\CKE' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$475' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\DQM_n' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$476' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\refreshing' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$477' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\ram_state' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$478' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\powerup_ticks' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$479' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\init_refreshed' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$480' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\refresh_rank' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$481' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\init_done' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $adff cell `$procdff$482' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\timer_tRFC' using process `\SDRAM.$proc$RTL/sdram.v:116$23'.
+  created $dff cell `$procdff$485' with positive edge clock.
+Creating register for signal `\SDRAM.\refresh_request' using process `\SDRAM.$proc$RTL/sdram.v:83$19'.
+  created $adff cell `$procdff$486' with positive edge clock and negative level reset.
+Creating register for signal `\SDRAM.\refresh_timer' using process `\SDRAM.$proc$RTL/sdram.v:73$15'.
+  created $adff cell `$procdff$487' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\ram_base_addr' using process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+  created $adff cell `$procdff$488' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\dtack' using process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+  created $adff cell `$procdff$489' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\configured' using process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+  created $adff cell `$procdff$490' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\shutup' using process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+  created $adff cell `$procdff$491' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\DOUT' using process `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+  created $adff cell `$procdff$492' with positive edge clock and negative level reset.
+Creating register for signal `\Autoconfig.\CFGOUT_n' using process `\Autoconfig.$proc$RTL/autoconfig.v:41$1'.
+  created $adff cell `$procdff$493' with positive edge clock and negative level reset.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+Removing empty process `GottaGoFaZt3r.$proc$RTL/top.v:218$81'.
+Found and cleaned up 7 empty switches in `\GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+Removing empty process `GottaGoFaZt3r.$proc$RTL/top.v:122$58'.
+Found and cleaned up 2 empty switches in `\GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+Removing empty process `GottaGoFaZt3r.$proc$RTL/top.v:91$45'.
+Removing empty process `GottaGoFaZt3r.$proc$RTL/top.v:57$41'.
+Found and cleaned up 11 empty switches in `\SDRAM.$proc$RTL/sdram.v:116$23'.
+Removing empty process `SDRAM.$proc$RTL/sdram.v:116$23'.
+Removing empty process `SDRAM.$proc$RTL/sdram.v:83$19'.
+Found and cleaned up 1 empty switch in `\SDRAM.$proc$RTL/sdram.v:73$15'.
+Removing empty process `SDRAM.$proc$RTL/sdram.v:73$15'.
+Found and cleaned up 5 empty switches in `\Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+Removing empty process `Autoconfig.$proc$RTL/autoconfig.v:50$6'.
+Removing empty process `Autoconfig.$proc$RTL/autoconfig.v:41$1'.
+Cleaned up 27 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module GottaGoFaZt3r.
+<suppressed ~5 debug messages>
+Optimizing module SDRAM.
+<suppressed ~10 debug messages>
+Optimizing module Autoconfig.
+<suppressed ~3 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+Optimizing module Autoconfig.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Finding unused cells or wires in module \Autoconfig..
+Removed 11 unused cells and 112 unused wires.
+<suppressed ~14 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module Autoconfig...
+Checking module GottaGoFaZt3r...
+Checking module SDRAM...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\SDRAM'.
+<suppressed ~234 debug messages>
+Removed a total of 86 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$219: \init_refreshed -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+    New ctrl vector for $pmux cell $procmux$152: { $auto$opt_reduce.cc:134:opt_pmux$497 $auto$opt_reduce.cc:134:opt_pmux$495 }
+    New ctrl vector for $pmux cell $procmux$346: { $auto$opt_reduce.cc:134:opt_pmux$501 $auto$opt_reduce.cc:134:opt_pmux$499 }
+    New ctrl vector for $pmux cell $procmux$170: { $procmux$163_CMP $procmux$159_CMP $auto$opt_reduce.cc:134:opt_pmux$503 }
+    New ctrl vector for $pmux cell $procmux$364: { $procmux$159_CMP $auto$opt_reduce.cc:134:opt_pmux$505 }
+    New ctrl vector for $pmux cell $procmux$179: { $procmux$163_CMP $procmux$159_CMP $auto$opt_reduce.cc:134:opt_pmux$507 }
+    New ctrl vector for $pmux cell $procmux$369: { $auto$opt_reduce.cc:134:opt_pmux$511 $auto$opt_reduce.cc:134:opt_pmux$509 }
+    New ctrl vector for $pmux cell $procmux$249: { $procmux$166_CMP $procmux$165_CMP $procmux$164_CMP $procmux$162_CMP $procmux$161_CMP $procmux$160_CMP $procmux$159_CMP $procmux$158_CMP $procmux$157_CMP $auto$opt_reduce.cc:134:opt_pmux$513 $procmux$155_CMP $procmux$154_CMP $procmux$153_CMP }
+  Optimizing cells in module \SDRAM.
+Performed a total of 8 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 0 unused cells and 87 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+4.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.6.16. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing FSM pass (extract and optimize FSM).
+
+4.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking GottaGoFaZt3r.z3_state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+FSM state register SDRAM.ram_state already has fsm_encoding attribute.
+
+4.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\ram_state' from module `\SDRAM'.
+  found $adff cell for state register: $procdff$478
+  root of input selection tree: $0\ram_state[3:0]
+  found reset state: 4'0000 (from async reset)
+  found ctrl input: $procmux$153_CMP
+  found ctrl input: $procmux$154_CMP
+  found ctrl input: $procmux$155_CMP
+  found ctrl input: $auto$opt_reduce.cc:134:opt_pmux$513
+  found ctrl input: $procmux$157_CMP
+  found ctrl input: $procmux$158_CMP
+  found ctrl input: $procmux$159_CMP
+  found ctrl input: $procmux$160_CMP
+  found ctrl input: $procmux$161_CMP
+  found ctrl input: $procmux$162_CMP
+  found ctrl input: $procmux$164_CMP
+  found ctrl input: $procmux$165_CMP
+  found ctrl input: $procmux$166_CMP
+  found state code: 4'0110
+  found ctrl input: $ne$RTL/sdram.v:304$39_Y
+  found state code: 4'1100
+  found state code: 4'1011
+  found state code: 4'1101
+  found ctrl input: $eq$RTL/sdram.v:228$34_Y
+  found state code: 4'1000
+  found ctrl input: \RW
+  found state code: 4'1010
+  found state code: 4'1001
+  found ctrl input: \refresh_request [1]
+  found ctrl input: $logic_and$RTL/sdram.v:228$35_Y
+  found state code: 4'0111
+  found state code: 4'0100
+  found ctrl input: $gt$RTL/sdram.v:195$29_Y
+  found ctrl input: $ne$RTL/sdram.v:200$32_Y
+  found ctrl input: \init_done
+  found ctrl input: \init_refreshed
+  found state code: 4'0011
+  found state code: 4'0101
+  found state code: 4'0010
+  found ctrl input: $procmux$246_CMP
+  found state code: 4'0001
+  found ctrl output: $procmux$153_CMP
+  found ctrl output: $procmux$154_CMP
+  found ctrl output: $procmux$155_CMP
+  found ctrl output: $procmux$156_CMP
+  found ctrl output: $procmux$157_CMP
+  found ctrl output: $procmux$158_CMP
+  found ctrl output: $procmux$159_CMP
+  found ctrl output: $procmux$160_CMP
+  found ctrl output: $procmux$161_CMP
+  found ctrl output: $procmux$162_CMP
+  found ctrl output: $procmux$163_CMP
+  found ctrl output: $procmux$164_CMP
+  found ctrl output: $procmux$165_CMP
+  found ctrl output: $procmux$166_CMP
+  ctrl inputs: { $auto$opt_reduce.cc:134:opt_pmux$513 $procmux$246_CMP $ne$RTL/sdram.v:304$39_Y $logic_and$RTL/sdram.v:228$35_Y $eq$RTL/sdram.v:228$34_Y $ne$RTL/sdram.v:200$32_Y $gt$RTL/sdram.v:195$29_Y \init_done \init_refreshed \refresh_request [1] \RW }
+  ctrl outputs: { $procmux$166_CMP $procmux$165_CMP $procmux$164_CMP $procmux$163_CMP $procmux$162_CMP $procmux$161_CMP $procmux$160_CMP $procmux$159_CMP $procmux$158_CMP $procmux$157_CMP $procmux$156_CMP $procmux$155_CMP $procmux$154_CMP $procmux$153_CMP $0\ram_state[3:0] }
+  transition:     4'0000 11'-0--------- ->     4'0000 18'100000000000000000
+  transition:     4'0000 11'-1--------- ->     4'0001 18'100000000000000001
+  transition:     4'1000 11'----0------ ->     4'1000 18'000000001000001000
+  transition:     4'1000 11'----1-----0 ->     4'1010 18'000000001000001010
+  transition:     4'1000 11'----1-----1 ->     4'1001 18'000000001000001001
+  transition:     4'0100 11'----------- ->     4'0101 18'000010000000000101
+  transition:     4'1100 11'----------- ->     4'0110 18'000000000000010110
+  transition:     4'0010 11'----------- ->     4'0100 18'001000000000000100
+  transition:     4'1010 11'----------- ->     4'1100 18'000000000010001100
+  transition:     4'0110 11'---0-----0- ->     4'0110 18'000000100000000110
+  transition:     4'0110 11'---1-----0- ->     4'0111 18'000000100000000111
+  transition:     4'0110 11'---------1- ->     4'0100 18'000000100000000100
+  transition:     4'0001 11'----------- ->     4'0010 18'010000000000000010
+  transition:     4'1001 11'----------- ->     4'1101 18'000000000100001101
+  transition:     4'0101 11'-----0000-- ->     4'0100 18'000001000000000100
+  transition:     4'0101 11'-----0001-- ->     4'0011 18'000001000000000011
+  transition:     4'0101 11'-----001--- ->     4'0110 18'000001000000000110
+  transition:     4'0101 11'-----10---- ->     4'0100 18'000001000000000100
+  transition:     4'0101 11'------1---- ->     4'0101 18'000001000000000101
+  transition:     4'1101 11'----------- ->     4'1011 18'000000000001001011
+  transition:     4'0011 11'----------- ->     4'1100 18'000100000000001100
+  transition:     4'1011 11'--0-------- ->     4'1100 18'000000000000101100
+  transition:     4'1011 11'--1-------- ->     4'1011 18'000000000000101011
+  transition:     4'0111 11'----------- ->     4'1000 18'000000010000001000
+
+4.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\ram_state$514' from module `\SDRAM'.
+  Removing unused input signal $auto$opt_reduce.cc:134:opt_pmux$513.
+
+4.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 27 unused cells and 27 unused wires.
+<suppressed ~28 debug messages>
+
+4.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\ram_state$514' from module `\SDRAM'.
+  Removing unused output signal $0\ram_state[3:0] [0].
+  Removing unused output signal $0\ram_state[3:0] [1].
+  Removing unused output signal $0\ram_state[3:0] [2].
+  Removing unused output signal $0\ram_state[3:0] [3].
+
+4.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\ram_state$514' from module `\SDRAM' using `compact' encoding:
+  unknown encoding `compact': using auto instead.
+  mapping auto encoding to `one-hot` for this FSM.
+  0000 -> -------------1
+  1000 -> ------------1-
+  0100 -> -----------1--
+  1100 -> ----------1---
+  0010 -> ---------1----
+  1010 -> --------1-----
+  0110 -> -------1------
+  0001 -> ------1-------
+  1001 -> -----1--------
+  0101 -> ----1---------
+  1101 -> ---1----------
+  0011 -> --1-----------
+  1011 -> -1------------
+  0111 -> 1-------------
+
+4.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\ram_state$514' from module `SDRAM':
+-------------------------------------
+
+  Information on FSM $fsm$\ram_state$514 (\ram_state):
+
+  Number of input signals:   10
+  Number of output signals:  14
+  Number of state bits:      14
+
+  Input signals:
+    0: \RW
+    1: \refresh_request [1]
+    2: \init_refreshed
+    3: \init_done
+    4: $gt$RTL/sdram.v:195$29_Y
+    5: $ne$RTL/sdram.v:200$32_Y
+    6: $eq$RTL/sdram.v:228$34_Y
+    7: $logic_and$RTL/sdram.v:228$35_Y
+    8: $ne$RTL/sdram.v:304$39_Y
+    9: $procmux$246_CMP
+
+  Output signals:
+    0: $procmux$153_CMP
+    1: $procmux$154_CMP
+    2: $procmux$155_CMP
+    3: $procmux$156_CMP
+    4: $procmux$157_CMP
+    5: $procmux$158_CMP
+    6: $procmux$159_CMP
+    7: $procmux$160_CMP
+    8: $procmux$161_CMP
+    9: $procmux$162_CMP
+   10: $procmux$163_CMP
+   11: $procmux$164_CMP
+   12: $procmux$165_CMP
+   13: $procmux$166_CMP
+
+  State encoding:
+    0: 14'-------------1  <RESET STATE>
+    1: 14'------------1-
+    2: 14'-----------1--
+    3: 14'----------1---
+    4: 14'---------1----
+    5: 14'--------1-----
+    6: 14'-------1------
+    7: 14'------1-------
+    8: 14'-----1--------
+    9: 14'----1---------
+   10: 14'---1----------
+   11: 14'--1-----------
+   12: 14'-1------------
+   13: 14'1-------------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 10'0---------   ->     0 14'10000000000000
+      1:     0 10'1---------   ->     7 14'10000000000000
+      2:     1 10'---0------   ->     1 14'00000000100000
+      3:     1 10'---1-----0   ->     5 14'00000000100000
+      4:     1 10'---1-----1   ->     8 14'00000000100000
+      5:     2 10'----------   ->     9 14'00001000000000
+      6:     3 10'----------   ->     6 14'00000000000001
+      7:     4 10'----------   ->     2 14'00100000000000
+      8:     5 10'----------   ->     3 14'00000000001000
+      9:     6 10'--------1-   ->     2 14'00000010000000
+     10:     6 10'--0-----0-   ->     6 14'00000010000000
+     11:     6 10'--1-----0-   ->    13 14'00000010000000
+     12:     7 10'----------   ->     4 14'01000000000000
+     13:     8 10'----------   ->    10 14'00000000010000
+     14:     9 10'----0000--   ->     2 14'00000100000000
+     15:     9 10'----10----   ->     2 14'00000100000000
+     16:     9 10'----001---   ->     6 14'00000100000000
+     17:     9 10'-----1----   ->     9 14'00000100000000
+     18:     9 10'----0001--   ->    11 14'00000100000000
+     19:    10 10'----------   ->    12 14'00000000000100
+     20:    11 10'----------   ->     3 14'00010000000000
+     21:    12 10'-0--------   ->     3 14'00000000000010
+     22:    12 10'-1--------   ->    12 14'00000000000010
+     23:    13 10'----------   ->     1 14'00000001000000
+
+-------------------------------------
+
+4.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\ram_state$514' from module `\SDRAM'.
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+<suppressed ~9 debug messages>
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$492 ($adff) from module Autoconfig (D = $procmux$411_Y, Q = \DOUT).
+Adding EN signal on $procdff$491 ($adff) from module Autoconfig (D = 1'1, Q = \shutup).
+Adding EN signal on $procdff$490 ($adff) from module Autoconfig (D = 1'1, Q = \configured).
+Adding EN signal on $procdff$488 ($adff) from module Autoconfig (D = \DIN [3:1], Q = \ram_base_addr).
+Adding EN signal on $procdff$458 ($dff) from module GottaGoFaZt3r (D = \READ, Q = \BUFDIR).
+Adding EN signal on $procdff$454 ($adff) from module GottaGoFaZt3r (D = $0\ram_cycle[0:0], Q = \ram_cycle).
+Adding EN signal on $procdff$453 ($adff) from module GottaGoFaZt3r (D = $0\dtack[0:0], Q = \dtack).
+Adding EN signal on $procdff$452 ($adff) from module GottaGoFaZt3r (D = $0\z3_state[1:0], Q = \z3_state).
+Adding EN signal on $procdff$451 ($adff) from module GottaGoFaZt3r (D = $0\autoconfig_cycle[0:0], Q = \autoconfig_cycle).
+Adding EN signal on $procdff$450 ($adff) from module GottaGoFaZt3r (D = 1'0, Q = \BUFOE_n).
+Adding EN signal on $procdff$487 ($adff) from module SDRAM (D = $sub$RTL/sdram.v:78$18_Y [3:0], Q = \refresh_timer).
+Adding EN signal on $procdff$485 ($dff) from module SDRAM (D = $0\timer_tRFC[1:0], Q = \timer_tRFC).
+Adding EN signal on $procdff$482 ($adff) from module SDRAM (D = 1'1, Q = \init_done).
+Adding EN signal on $procdff$481 ($adff) from module SDRAM (D = $add$RTL/sdram.v:199$31_Y, Q = \refresh_rank).
+Adding EN signal on $procdff$480 ($adff) from module SDRAM (D = 1'1, Q = \init_refreshed).
+Adding EN signal on $procdff$479 ($adff) from module SDRAM (D = $add$RTL/sdram.v:142$26_Y, Q = \powerup_ticks).
+Adding EN signal on $procdff$477 ($adff) from module SDRAM (D = $0\refreshing[0:0], Q = \refreshing).
+Adding EN signal on $procdff$476 ($adff) from module SDRAM (D = $0\DQM_n[3:0], Q = \DQM_n).
+Adding EN signal on $procdff$475 ($adff) from module SDRAM (D = $procmux$313_Y, Q = \CKE).
+Adding EN signal on $procdff$474 ($adff) from module SDRAM (D = $0\WE_n[0:0], Q = \WE_n).
+Adding EN signal on $procdff$473 ($adff) from module SDRAM (D = $0\CS_n[3:0], Q = \CS_n).
+Adding EN signal on $procdff$472 ($adff) from module SDRAM (D = $0\RAS_n[0:0], Q = \RAS_n).
+Adding EN signal on $procdff$471 ($adff) from module SDRAM (D = $0\CAS_n[0:0], Q = \CAS_n).
+Adding EN signal on $procdff$470 ($dff) from module SDRAM (D = $0\MADDR[12:0] [9:0], Q = \MADDR [9:0]).
+Adding EN signal on $procdff$470 ($dff) from module SDRAM (D = $0\MADDR[12:0] [10], Q = \MADDR [10]).
+Adding EN signal on $procdff$470 ($dff) from module SDRAM (D = $0\MADDR[12:0] [12:11], Q = \MADDR [12:11]).
+Adding EN signal on $procdff$467 ($adff) from module SDRAM (D = $0\BA[1:0], Q = \BA).
+Adding EN signal on $procdff$466 ($adff) from module SDRAM (D = $0\dtack[0:0], Q = \dtack).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 28 unused cells and 49 unused wires.
+<suppressed ~31 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+<suppressed ~4 debug messages>
+Optimizing module SDRAM.
+<suppressed ~12 debug messages>
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\SDRAM'.
+<suppressed ~6 debug messages>
+Removed a total of 11 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 0 unused cells and 11 unused wires.
+<suppressed ~3 debug messages>
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.8.23. Finished OPT passes. (There is nothing left to do.)
+
+4.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 26 address bits (of 32) from memory init port Autoconfig.$auto$mem.cc:319:emit$97 ($auto$proc_rom.cc:150:do_switch$95).
+Removed top 1 bits (of 6) from port B of cell Autoconfig.$eq$RTL/autoconfig.v:85$11 ($eq).
+Removed top 1 bits (of 6) from port B of cell Autoconfig.$eq$RTL/autoconfig.v:88$12 ($eq).
+Removed top 1 bits (of 2) from port B of cell GottaGoFaZt3r.$procmux$132_CMP0 ($eq).
+Removed top 1 bits (of 2) from mux cell GottaGoFaZt3r.$procmux$134 ($mux).
+Removed top 1 bits (of 2) from port B of cell GottaGoFaZt3r.$auto$proc_dff.cc:281:proc_dff$449 ($ne).
+Removed top 1 bits (of 2) from wire GottaGoFaZt3r.$procmux$134_Y.
+Removed top 31 bits (of 32) from port B of cell SDRAM.$gt$RTL/sdram.v:77$17 ($gt).
+Removed top 31 bits (of 32) from port B of cell SDRAM.$sub$RTL/sdram.v:78$18 ($sub).
+Removed top 28 bits (of 32) from port Y of cell SDRAM.$sub$RTL/sdram.v:78$18 ($sub).
+Removed top 3 bits (of 4) from port A of cell SDRAM.$shl$RTL/sdram.v:184$27 ($shl).
+Removed top 31 bits (of 32) from port B of cell SDRAM.$gt$RTL/sdram.v:195$29 ($gt).
+Removed top 31 bits (of 32) from port B of cell SDRAM.$sub$RTL/sdram.v:196$30 ($sub).
+Removed top 30 bits (of 32) from port Y of cell SDRAM.$sub$RTL/sdram.v:196$30 ($sub).
+Removed top 3 bits (of 4) from port A of cell SDRAM.$shl$RTL/sdram.v:244$36 ($shl).
+Removed top 2 bits (of 3) from port B of cell SDRAM.$auto$fsm_map.cc:77:implement_pattern_cache$570 ($eq).
+Removed top 3 bits (of 4) from port B of cell SDRAM.$auto$fsm_map.cc:77:implement_pattern_cache$588 ($eq).
+Removed top 30 bits (of 32) from wire SDRAM.$sub$RTL/sdram.v:196$30_Y.
+Removed top 28 bits (of 32) from wire SDRAM.$sub$RTL/sdram.v:78$18_Y.
+
+4.10. Executing PEEPOPT pass (run peephole optimizers).
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+4.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module Autoconfig:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module GottaGoFaZt3r:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module SDRAM:
+  creating $macc model for $add$RTL/sdram.v:142$26 ($add).
+  creating $macc model for $add$RTL/sdram.v:199$31 ($add).
+  creating $macc model for $sub$RTL/sdram.v:196$30 ($sub).
+  creating $macc model for $sub$RTL/sdram.v:78$18 ($sub).
+  creating $alu model for $macc $sub$RTL/sdram.v:78$18.
+  creating $alu model for $macc $sub$RTL/sdram.v:196$30.
+  creating $alu model for $macc $add$RTL/sdram.v:199$31.
+  creating $alu model for $macc $add$RTL/sdram.v:142$26.
+  creating $alu model for $gt$RTL/sdram.v:195$29 ($gt): new $alu
+  creating $alu model for $gt$RTL/sdram.v:77$17 ($gt): new $alu
+  creating $alu cell for $gt$RTL/sdram.v:77$17: $auto$alumacc.cc:485:replace_alu$731
+  creating $alu cell for $gt$RTL/sdram.v:195$29: $auto$alumacc.cc:485:replace_alu$736
+  creating $alu cell for $add$RTL/sdram.v:142$26: $auto$alumacc.cc:485:replace_alu$741
+  creating $alu cell for $add$RTL/sdram.v:199$31: $auto$alumacc.cc:485:replace_alu$744
+  creating $alu cell for $sub$RTL/sdram.v:196$30: $auto$alumacc.cc:485:replace_alu$747
+  creating $alu cell for $sub$RTL/sdram.v:78$18: $auto$alumacc.cc:485:replace_alu$750
+  created 6 $alu and 0 $macc cells.
+
+4.13. Executing SHARE pass (SAT-based resource sharing).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+<suppressed ~3 debug messages>
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.14.16. Finished OPT passes. (There is nothing left to do.)
+
+4.15. Executing MEMORY pass.
+
+4.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:150:do_switch$95'[0] in module `\Autoconfig': FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port address `$auto$proc_rom.cc:150:do_switch$95'[0] in module `\Autoconfig': no address FF found.
+
+4.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.17. Executing OPT pass (performing simple optimizations).
+
+4.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+<suppressed ~1 debug messages>
+Optimizing module GottaGoFaZt3r.
+<suppressed ~15 debug messages>
+Optimizing module SDRAM.
+<suppressed ~18 debug messages>
+
+4.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\SDRAM'.
+<suppressed ~3 debug messages>
+Removed a total of 2 cells.
+
+4.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$709 ($dffe) from module SDRAM (D = \ADDR [21:20], Q = \MADDR [12:11], rval = 2'00).
+Adding SRST signal on $auto$ff.cc:266:slice$649 ($dffe) from module SDRAM (D = $procmux$326_Y, Q = \timer_tRFC, rval = 2'11).
+
+4.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 6 unused cells and 21 unused wires.
+<suppressed ~9 debug messages>
+
+4.17.5. Rerunning OPT passes. (Removed registers in this run.)
+
+4.17.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.17.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.17.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.17.10. Finished fast OPT passes.
+
+4.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:150:do_switch$95 in module \Autoconfig:
+  created 64 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 63 $mux cells.
+  write interface: 0 write mux blocks.
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+<suppressed ~46 debug messages>
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][5][1]$853:
+      Old ports: A=4'1111, B=4'1100, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$b$804
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$b$804 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$b$804 [3:1] = { 2'11 $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$b$804 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][5][0]$850:
+      Old ports: A=4'1010, B=4'0101, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$a$803
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$a$803 [1:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$a$803 [3:2] = $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][0]$a$803 [1:0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][5][2]$856:
+      Old ports: A=4'0100, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][5][5]$865:
+      Old ports: A=4'1011, B=4'0101, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810 [3] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810 [0] } = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][5][4]$862:
+      Old ports: A=4'1110, B=4'1011, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [2] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [0] }
+      New connections: { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [3] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [1] } = 2'11
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][8]$826:
+      Old ports: A=4'0000, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [0] }
+  Optimizing cells in module \Autoconfig.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$808:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809, B=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782
+      New ports: A={ $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [2] 1'1 $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$a$809 [0] }, B={ $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][2]$b$810 [2:1] 1'1 }, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782 [2:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782 [3] = $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$790:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][4]$a$791 [0], B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$805:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][0]$b$780
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][4][1]$a$806 [0], B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][0]$b$780 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][0]$b$780 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][0]$b$780 [0] 1'1 $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][0]$b$780 [0] }
+  Optimizing cells in module \Autoconfig.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$781:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][0]$b$768
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][3][1]$a$782 [2:0], B=3'111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][0]$b$768 [2:0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][0]$b$768 [3] = $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][0]$b$768 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$772:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][2][2]$a$773 [0], B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [0] }
+  Optimizing cells in module \Autoconfig.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$763:
+      Old ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764, B=4'1111, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759
+      New ports: A=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][1][1]$a$764 [0], B=1'1, Y=$memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759 [0]
+      New connections: $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759 [3:1] = { $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759 [0] $memory$auto$proc_rom.cc:150:do_switch$95$rdmux[0][0][0]$b$759 [0] }
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+    Consolidated identical input bits for $mux cell $procmux$116:
+      Old ports: A=2'11, B=2'00, Y=$procmux$116_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$116_Y [0]
+      New connections: $procmux$116_Y [1] = $procmux$116_Y [0]
+    New ctrl vector for $pmux cell $procmux$118: { $procmux$132_CMP $auto$opt_reduce.cc:134:opt_pmux$947 }
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+    New ctrl vector for $pmux cell $procmux$337: { \ram_state [2] \ram_state [6] \ram_state [13] }
+    New ctrl vector for $pmux cell $procmux$393: \ram_state [3]
+  Optimizing cells in module \SDRAM.
+Performed a total of 16 changes.
+
+4.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 1 cells.
+
+4.19.6. Executing OPT_SHARE pass.
+
+4.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 0 unused cells and 111 unused wires.
+<suppressed ~1 debug messages>
+
+4.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+<suppressed ~7 debug messages>
+Optimizing module GottaGoFaZt3r.
+<suppressed ~1 debug messages>
+Optimizing module SDRAM.
+<suppressed ~1 debug messages>
+
+4.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\SDRAM'.
+Removed a total of 1 cells.
+
+4.19.14. Executing OPT_SHARE pass.
+
+4.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+4.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \Autoconfig..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \GottaGoFaZt3r..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \SDRAM..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+4.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \Autoconfig.
+  Optimizing cells in module \GottaGoFaZt3r.
+  Optimizing cells in module \SDRAM.
+Performed a total of 0 changes.
+
+4.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+Finding identical cells in module `\GottaGoFaZt3r'.
+Finding identical cells in module `\SDRAM'.
+Removed a total of 0 cells.
+
+4.19.22. Executing OPT_SHARE pass.
+
+4.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+
+4.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+Optimizing module GottaGoFaZt3r.
+Optimizing module SDRAM.
+
+4.19.26. Finished OPT passes. (There is nothing left to do.)
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /tmp/p4000-sim/local/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/p4000-sim/local/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$constmap:66d421c313e4e958be776b99540ac2de3b59fdbc$paramod$77562a466236eb4a6d905351a0995599b75075cb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$713617589782cfade849bb573b5c36106c4b708f\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$5fa769bd6f6ca230a24c9bbc0e120f15bcfea838\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$bf2533632d512eac76dd186c0da49367e29b8e98\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$c2e415ef15bc3ccd2723772353a6b450d3d76206\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+No more expansions possible.
+<suppressed ~1090 debug messages>
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+<suppressed ~17 debug messages>
+Optimizing module GottaGoFaZt3r.
+<suppressed ~26 debug messages>
+Optimizing module SDRAM.
+<suppressed ~198 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\SDRAM'.
+<suppressed ~129 debug messages>
+Removed a total of 56 cells.
+
+4.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 26 unused cells and 459 unused wires.
+<suppressed ~29 debug messages>
+
+4.21.5. Finished fast OPT passes.
+
+4.22. Executing ABC pass (technology mapping using ABC).
+
+4.22.1. Extracting gate netlist of module `\Autoconfig' to `<abc-temp-dir>/input.blif'..
+Extracted 60 gates and 74 wires to a netlist network with 13 inputs and 9 outputs.
+
+4.22.1.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        6
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:                OR cells:       20
+ABC RESULTS:        internal signals:       52
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+4.22.2. Extracting gate netlist of module `\GottaGoFaZt3r' to `<abc-temp-dir>/input.blif'..
+Extracted 94 gates and 132 wires to a netlist network with 37 inputs and 16 outputs.
+
+4.22.2.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.2.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:                OR cells:       16
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:            ANDNOT cells:       17
+ABC RESULTS:        internal signals:       79
+ABC RESULTS:           input signals:       37
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+4.22.3. Extracting gate netlist of module `\SDRAM' to `<abc-temp-dir>/input.blif'..
+Extracted 285 gates and 361 wires to a netlist network with 74 inputs and 79 outputs.
+
+4.22.3.1. Executing ABC.
+Running ABC command: "berkeley-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:               NOR cells:        9
+ABC RESULTS:             ORNOT cells:       12
+ABC RESULTS:               AND cells:       22
+ABC RESULTS:              NAND cells:       12
+ABC RESULTS:               NOT cells:       11
+ABC RESULTS:                OR cells:       77
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:              XNOR cells:        6
+ABC RESULTS:            ANDNOT cells:       80
+ABC RESULTS:        internal signals:      208
+ABC RESULTS:           input signals:       74
+ABC RESULTS:          output signals:       79
+Removing temp directory.
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module Autoconfig.
+<suppressed ~3 debug messages>
+Optimizing module GottaGoFaZt3r.
+<suppressed ~1 debug messages>
+Optimizing module SDRAM.
+<suppressed ~4 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\Autoconfig'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\GottaGoFaZt3r'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\SDRAM'.
+<suppressed ~3 debug messages>
+Removed a total of 3 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \Autoconfig..
+Finding unused cells or wires in module \GottaGoFaZt3r..
+Finding unused cells or wires in module \SDRAM..
+Removed 3 unused cells and 434 unused wires.
+<suppressed ~8 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing HIERARCHY pass (managing design hierarchy).
+
+4.24.1. Analyzing design hierarchy..
+Top module:  \GottaGoFaZt3r
+Used module:     \Autoconfig
+Used module:     \SDRAM
+
+4.24.2. Analyzing design hierarchy..
+Top module:  \GottaGoFaZt3r
+Used module:     \Autoconfig
+Used module:     \SDRAM
+Removed 0 unused modules.
+
+4.25. Printing statistics.
+
+=== Autoconfig ===
+
+   Number of wires:                 63
+   Number of wire bits:             78
+   Number of public wires:          14
+   Number of public wire bits:      29
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 60
+     $_ANDNOT_                       6
+     $_AND_                          3
+     $_DFFE_PN0P_                    9
+     $_DFF_PN0_                      1
+     $_DFF_PN1_                      1
+     $_MUX_                         11
+     $_NAND_                         2
+     $_NOR_                          1
+     $_ORNOT_                        5
+     $_OR_                          19
+     $_XNOR_                         1
+     $_XOR_                          1
+
+=== GottaGoFaZt3r ===
+
+   Number of wires:                110
+   Number of wire bits:            194
+   Number of public wires:          48
+   Number of public wire bits:     131
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                109
+     $_ANDNOT_                      17
+     $_AND_                          3
+     $_DFFE_NP_                      1
+     $_DFFE_PN0N_                    1
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP1P_                    1
+     $_DFF_NN0_                     23
+     $_DFF_PN1_                     10
+     $_MUX_                          3
+     $_NAND_                         9
+     $_NOR_                          4
+     $_NOT_                          5
+     $_ORNOT_                        6
+     $_OR_                          16
+     $_XNOR_                         1
+     $_XOR_                          3
+     Autoconfig                      1
+     SDRAM                           1
+
+=== SDRAM ===
+
+   Number of wires:                240
+   Number of wire bits:            377
+   Number of public wires:          29
+   Number of public wire bits:     111
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                311
+     $_ANDNOT_                      79
+     $_AND_                         22
+     $_DFFE_PN0N_                    3
+     $_DFFE_PN0P_                   22
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   12
+     $_DFFE_PP_                     11
+     $_DFF_PN0_                     15
+     $_DFF_PN1_                      1
+     $_MUX_                          4
+     $_NAND_                        12
+     $_NOR_                          9
+     $_NOT_                         10
+     $_ORNOT_                       12
+     $_OR_                          77
+     $_SDFFCE_PN1P_                  2
+     $_SDFFCE_PP0P_                  2
+     $_XNOR_                         6
+     $_XOR_                         11
+
+=== design hierarchy ===
+
+   GottaGoFaZt3r                     1
+     Autoconfig                      1
+     SDRAM                           1
+
+   Number of wires:                413
+   Number of wire bits:            649
+   Number of public wires:          91
+   Number of public wire bits:     271
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                478
+     $_ANDNOT_                     102
+     $_AND_                         28
+     $_DFFE_NP_                      1
+     $_DFFE_PN0N_                    4
+     $_DFFE_PN0P_                   35
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   12
+     $_DFFE_PP1P_                    1
+     $_DFFE_PP_                     11
+     $_DFF_NN0_                     23
+     $_DFF_PN0_                     16
+     $_DFF_PN1_                     12
+     $_MUX_                         18
+     $_NAND_                        23
+     $_NOR_                         14
+     $_NOT_                         15
+     $_ORNOT_                       23
+     $_OR_                         112
+     $_SDFFCE_PN1P_                  2
+     $_SDFFCE_PP0P_                  2
+     $_XNOR_                         8
+     $_XOR_                         15
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module Autoconfig...
+Checking module GottaGoFaZt3r...
+Checking module SDRAM...
+Found and reported 0 problems.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module Autoconfig...
+Checking module GottaGoFaZt3r...
+Checking module SDRAM...
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== Autoconfig ===
+
+   Number of wires:                 63
+   Number of wire bits:             78
+   Number of public wires:          14
+   Number of public wire bits:      29
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 60
+     $_ANDNOT_                       6
+     $_AND_                          3
+     $_DFFE_PN0P_                    9
+     $_DFF_PN0_                      1
+     $_DFF_PN1_                      1
+     $_MUX_                         11
+     $_NAND_                         2
+     $_NOR_                          1
+     $_ORNOT_                        5
+     $_OR_                          19
+     $_XNOR_                         1
+     $_XOR_                          1
+
+=== GottaGoFaZt3r ===
+
+   Number of wires:                110
+   Number of wire bits:            194
+   Number of public wires:          48
+   Number of public wire bits:     131
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                109
+     $_ANDNOT_                      17
+     $_AND_                          3
+     $_DFFE_NP_                      1
+     $_DFFE_PN0N_                    1
+     $_DFFE_PN0P_                    4
+     $_DFFE_PP1P_                    1
+     $_DFF_NN0_                     23
+     $_DFF_PN1_                     10
+     $_MUX_                          3
+     $_NAND_                         9
+     $_NOR_                          4
+     $_NOT_                          5
+     $_ORNOT_                        6
+     $_OR_                          16
+     $_XNOR_                         1
+     $_XOR_                          3
+     Autoconfig                      1
+     SDRAM                           1
+
+=== SDRAM ===
+
+   Number of wires:                240
+   Number of wire bits:            377
+   Number of public wires:          29
+   Number of public wire bits:     111
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                311
+     $_ANDNOT_                      79
+     $_AND_                         22
+     $_DFFE_PN0N_                    3
+     $_DFFE_PN0P_                   22
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   12
+     $_DFFE_PP_                     11
+     $_DFF_PN0_                     15
+     $_DFF_PN1_                      1
+     $_MUX_                          4
+     $_NAND_                        12
+     $_NOR_                          9
+     $_NOT_                         10
+     $_ORNOT_                       12
+     $_OR_                          77
+     $_SDFFCE_PN1P_                  2
+     $_SDFFCE_PP0P_                  2
+     $_XNOR_                         6
+     $_XOR_                         11
+
+=== design hierarchy ===
+
+   GottaGoFaZt3r                     1
+     Autoconfig                      1
+     SDRAM                           1
+
+   Number of wires:                413
+   Number of wire bits:            649
+   Number of public wires:          91
+   Number of public wire bits:     271
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                478
+     $_ANDNOT_                     102
+     $_AND_                         28
+     $_DFFE_NP_                      1
+     $_DFFE_PN0N_                    4
+     $_DFFE_PN0P_                   35
+     $_DFFE_PN1N_                    1
+     $_DFFE_PN1P_                   12
+     $_DFFE_PP1P_                    1
+     $_DFFE_PP_                     11
+     $_DFF_NN0_                     23
+     $_DFF_PN0_                     16
+     $_DFF_PN1_                     12
+     $_MUX_                         18
+     $_NAND_                        23
+     $_NOR_                         14
+     $_NOT_                         15
+     $_ORNOT_                       23
+     $_OR_                         112
+     $_SDFFCE_PN1P_                  2
+     $_SDFFCE_PP0P_                  2
+     $_XNOR_                         8
+     $_XOR_                         15
+

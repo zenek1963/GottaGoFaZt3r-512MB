@@ -1,0 +1,1 @@
+PASS 512 MiB: two bases, 34 physical addresses, four ranks, 15 write masks, reset, refresh, shutup

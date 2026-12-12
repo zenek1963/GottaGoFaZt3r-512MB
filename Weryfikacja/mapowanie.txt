@@ -1,0 +1,1 @@
+PASS: 81 unique UCF pin assignments match the schematic; 8 x 54 SDRAM pins present; 4 rank selects; 128 data pins and byte masks; SDRAM control/address nets

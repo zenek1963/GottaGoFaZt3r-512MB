@@ -1,0 +1,29 @@
+{
+  "revision": "ALFA 0.2",
+  "layers": 6,
+  "thickness_mm": 1.6,
+  "finish": "ENIG",
+  "gerbers": 11,
+  "outline_mm": [
+    129.236,
+    81.798
+  ],
+  "closed_outline_tolerance_mm": 0.001,
+  "fingers_per_side": 50,
+  "pitch_mm": 2.54,
+  "setback_mm_top_bottom": [
+    1.121,
+    1.121
+  ],
+  "PTH": 431,
+  "NPTH": 0,
+  "drill_tools_mm": {
+    "0.3": 47,
+    "0.35": 12,
+    "0.381": 353,
+    "0.4": 11,
+    "0.8": 2,
+    "1.0": 6
+  },
+  "archive_sha256": "a5cf01b42d7cca2fa751c3dd76634690f8e0b6848baaec02ab2dcefb33481575"
+}

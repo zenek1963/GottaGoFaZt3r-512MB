@@ -1,0 +1,14 @@
+﻿Oznaczenia,Liczba,Opis,Symbol producenta
+U7–U14,8,"SDR SDRAM 32M × 16, TSOP-II-54",AS4C32M16SC-7TIN
+U6,1,"CPLD, TQFP-100",XC95144XL-10TQG100C
+U2–U5,4,"Transceiver 8-bit, TSSOP-20",SN74LVCR2245APWR
+U1,1,"LDO 3,3 V, SOT-223, tab = VOUT",TLV1117LV33DCYR
+X1,1,"Generator CMOS 3,3 V 66,667 MHz, 7 × 5 mm",SM7745HEV-66.667M
+C1,1,"47 µF, elektrolityczny ≥ 10 V, Ø 6,3 mm, raster 2,5 mm",
+"C2, C3, C16",3,10 µF X7R 1206 ≥ 10 V,
+"C4–C15, C17–C72",68,100 nF X7R 0603,
+RN1–RN8,8,"4 × 33 Ω, cztery niezależne oporniki, wypukłe wyprowadzenia 1206",EXB-38V330JV
+R1,1,33 Ω 0603,
+R2,1,10 kΩ 0603,
+J1,1,"Listwa męska prosta 1 × 6, 2,54 mm, JTAG",
+CN1,1,Styki krawędziowe Zorro III wykonane na PCB,

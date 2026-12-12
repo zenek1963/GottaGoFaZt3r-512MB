@@ -1,0 +1,7 @@
+RTL/build/
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+*.kicad_pcb-bak
+.DS_Store
