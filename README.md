@@ -8,6 +8,14 @@ Jedna karta Zorro III z 512 MiB Fast RAM dla Amigi 3000 i 4000, oparta na projek
 
 W ALFA 0.2 poprawiono odstępy w gęstej części SDRAM, lokalne szerokości ścieżek i średnice przelotek, czytelność nadruku, odstęp styków od fazy i wymiar na rysunku mechanicznym. Ujednolicono grubość PCB w pliku źródłowym, modelu warstw i Gerber Job do 1,6 mm.
 
+## Karta w 3D
+
+| Góra · 28 elementów | Spód · 70 elementów |
+|:---:|:---:|
+| [![Góra karty z ośmioma kośćmi SDRAM](Dokumentacja/3D/GottaGoFaZt3r_512MB_ALFA_0_2_gora.png)](Dokumentacja/3D/GottaGoFaZt3r_512MB_ALFA_0_2_gora.png) | [![Spód karty od strony lutowania](Dokumentacja/3D/GottaGoFaZt3r_512MB_ALFA_0_2_spod.png)](Dokumentacja/3D/GottaGoFaZt3r_512MB_ALFA_0_2_spod.png) |
+
+Oba widoki wykonano z pliku PCB ALFA 0.2. Model do obracania zawiera wszystkie 98 montowanych elementów i styki krawędziowe Zorro III. [Pobierz model GLB](https://raw.githubusercontent.com/zenek1963/GottaGoFaZt3r-512MB/main/Dokumentacja/3D/GottaGoFaZt3r_512MB_ALFA_0_2.glb)
+
 ## Pliki
 
 | Gdzie | Co zawiera |
